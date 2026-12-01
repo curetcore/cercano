@@ -10,6 +10,7 @@ next-env.d.ts
 # archivos env
 .env
 .env*.local
+!.env.example
 
 # varios
 .DS_Store
