@@ -11,4 +11,4 @@ Todo lo que un desconocido necesita para encontrar Cercano, entenderlo, pagarlo 
 - [x] Correo de bienvenida la primera vez que alguien inicia sesión
 - [x] Correo de invitación cuando se agrega un compañero a un espacio de trabajo
 - [ ] Correo de consejos tres días después del registro
-- [ ] Una página pública de novedades
+- [x] Una página pública de novedades
