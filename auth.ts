@@ -1,7 +1,9 @@
 import NextAuth from "next-auth";
 import Google from "next-auth/providers/google";
 import { PrismaAdapter } from "@auth/prisma-adapter";
+import WelcomeEmail from "@/emails/welcome";
 import { db } from "@/lib/db";
+import { appUrl, sendEmail } from "@/lib/email";
 import { env } from "@/lib/env";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
@@ -16,6 +18,21 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   ],
   pages: {
     signIn: "/sign-in",
+  },
+  events: {
+    async createUser({ user }) {
+      if (!user.email) return;
+      try {
+        await sendEmail({
+          to: user.email,
+          subject: "Te damos la bienvenida a Cercano",
+          react: WelcomeEmail({ name: user.name ?? null, appUrl: appUrl("/dashboard") }),
+        });
+      } catch (error) {
+        // Un correo de bienvenida fallido nunca debe bloquear el inicio de sesión.
+        console.error("[auth] falló el correo de bienvenida", error);
+      }
+    },
   },
   callbacks: {
     session({ session, user }) {
