@@ -19,3 +19,6 @@ npm-debug.log*
 
 # vercel
 .vercel
+
+# cliente de prisma (se genera al instalar)
+/lib/generated/
