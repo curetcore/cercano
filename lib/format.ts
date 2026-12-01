@@ -4,7 +4,14 @@ const currency = new Intl.NumberFormat("es-US", {
   maximumFractionDigits: 0,
 });
 
-const shortDate = new Intl.DateTimeFormat("es-US", { month: "short", day: "numeric", year: "numeric" });
+const shortDate = new Intl.DateTimeFormat("es-US", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  // Fechas como el "cierre previsto" se guardan a medianoche UTC; formatearlas en la
+  // zona horaria local del servidor mostraría el día anterior.
+  timeZone: "UTC",
+});
 
 export function formatCents(cents: number): string {
   return currency.format(cents / 100);
