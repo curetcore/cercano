@@ -7,7 +7,7 @@ Todo lo que un desconocido necesita para encontrar Cercano, entenderlo, pagarlo 
 - [x] Pagar con Stripe Checkout desde los ajustes de cobros
 - [x] Dejar que los clientes cambien su tarjeta o cancelen desde el portal de clientes de Stripe
 - [x] Mantener al día el plan de cada espacio de trabajo cuando Stripe avisa de un cambio de suscripción
-- [ ] Impedir que un espacio de trabajo pase los límites de puestos y contactos de su plan
+- [x] Impedir que un espacio de trabajo pase los límites de puestos y contactos de su plan
 - [ ] Correo de bienvenida la primera vez que alguien inicia sesión
 - [x] Correo de invitación cuando se agrega un compañero a un espacio de trabajo
 - [ ] Correo de consejos tres días después del registro
