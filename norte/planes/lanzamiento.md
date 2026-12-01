@@ -3,7 +3,7 @@
 Todo lo que un desconocido necesita para encontrar Cercano, entenderlo, pagarlo y traer a su equipo.
 
 - [x] Una página de inicio que explica Cercano en una pantalla
-- [ ] Una página pública de precios con los dos planes y lo que incluye cada uno
+- [x] Una página pública de precios con los dos planes y lo que incluye cada uno
 - [x] Pagar con Stripe Checkout desde los ajustes de cobros
 - [x] Dejar que los clientes cambien su tarjeta o cancelen desde el portal de clientes de Stripe
 - [x] Mantener al día el plan de cada espacio de trabajo cuando Stripe avisa de un cambio de suscripción
