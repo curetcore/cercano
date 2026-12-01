@@ -20,8 +20,20 @@ te escribe cuando toca dar seguimiento. Los equipos pagan un precio mensual fijo
 
 ## Las reglas
 
-- `process.env` se lee solo en `lib/env.ts` (y en `prisma.config.ts`, que la CLI de Prisma
-  carga por su cuenta).
+- `lib` no importa de `components` ni de `app`. ESLint lo hace cumplir (`eslint.config.mjs`).
+- Cada sección bajo `app/(app)` (dashboard, contacts, companies, deals, reminders, settings)
+  tiene su propio `loading.tsx` y su propio `error.tsx`.
+- `process.env` se lee solo en `lib/env.ts`, que lo valida con Zod. La única excepción es
+  `prisma.config.ts`, que la CLI de Prisma carga por su cuenta.
+- Toda server action que recibe datos de un formulario los valida con un esquema Zod de `lib/validations`
+  antes de tocar la base de datos.
+- El código de `lib/data` y `lib/actions` llega a los registros a través del id del espacio de trabajo actual.
+  Las excepciones son crear un espacio de trabajo y aceptar una invitación, que pasan antes de que
+  pertenezcas a uno.
+
+Donde el código todavía no cumple esto del todo: los ids de registros que se pasan a acciones como "borrar" o
+"marcar como hecho" no pasan por Zod. Solo se usan dentro de una consulta que también está
+filtrada por espacio de trabajo, así que un id malo no encuentra nada, pero no se valida de entrada.
 
 ## Decisiones
 
