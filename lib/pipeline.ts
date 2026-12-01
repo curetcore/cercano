@@ -1,0 +1,71 @@
+import type { DealStage } from "@/lib/generated/prisma/enums";
+
+export const STAGES: readonly DealStage[] = ["LEAD", "QUALIFIED", "PROPOSAL", "WON", "LOST"];
+
+export const OPEN_STAGES: readonly DealStage[] = ["LEAD", "QUALIFIED", "PROPOSAL"];
+
+export const STAGE_LABELS: Record<DealStage, string> = {
+  LEAD: "Prospecto",
+  QUALIFIED: "Calificado",
+  PROPOSAL: "Propuesta",
+  WON: "Ganado",
+  LOST: "Perdido",
+};
+
+export function isClosed(stage: DealStage): boolean {
+  return stage === "WON" || stage === "LOST";
+}
+
+type ValuedDeal = { stage: DealStage; valueCents: number };
+
+/** Valor total de los deals que siguen abiertos, en centavos. Los ganados y los perdidos no cuentan. */
+export function pipelineValue(deals: readonly ValuedDeal[]): number {
+  return deals.reduce((sum, deal) => (isClosed(deal.stage) ? sum : sum + deal.valueCents), 0);
+}
+
+/** Agrupa los deals por etapa, con todas las etapas presentes (las columnas vacías también se muestran). */
+export function groupByStage<T extends { stage: DealStage }>(deals: readonly T[]): Record<DealStage, T[]> {
+  const groups: Record<DealStage, T[]> = { LEAD: [], QUALIFIED: [], PROPOSAL: [], WON: [], LOST: [] };
+  for (const deal of deals) {
+    groups[deal.stage].push(deal);
+  }
+  return groups;
+}
+
+export type StageMove = { stage: DealStage; closedAt: Date | null };
+
+/**
+ * Calcula qué cambia cuando un deal pasa a otra etapa. Cerrar un deal marca
+ * `closedAt`; reabrirlo borra la marca. Devuelve null cuando no cambia nada.
+ */
+export function planStageMove(
+  deal: { stage: DealStage; closedAt: Date | null },
+  to: DealStage,
+  now: Date,
+): StageMove | null {
+  if (deal.stage === to) return null;
+  return { stage: to, closedAt: isClosed(to) ? now : null };
+}
+
+/** Deals ganados en el mes calendario (UTC) que contiene `now`. */
+export function wonInMonth(
+  deals: readonly (ValuedDeal & { closedAt: Date | null })[],
+  now: Date,
+): { count: number; valueCents: number } {
+  const year = now.getUTCFullYear();
+  const month = now.getUTCMonth();
+  let count = 0;
+  let valueCents = 0;
+  for (const deal of deals) {
+    if (
+      deal.stage === "WON" &&
+      deal.closedAt &&
+      deal.closedAt.getUTCFullYear() === year &&
+      deal.closedAt.getUTCMonth() === month
+    ) {
+      count += 1;
+      valueCents += deal.valueCents;
+    }
+  }
+  return { count, valueCents };
+}
