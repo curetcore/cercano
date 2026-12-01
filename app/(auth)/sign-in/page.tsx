@@ -6,15 +6,25 @@ import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = { title: "Iniciar sesión" };
 
-export default async function SignInPage() {
+/** Solo rutas del mismo sitio, para que la página de inicio de sesión no sirva para mandar a la gente a otro lado. */
+function safeRedirect(callbackUrl: string | undefined): string {
+  return callbackUrl?.startsWith("/") && !callbackUrl.startsWith("//") ? callbackUrl : "/dashboard";
+}
+
+export default async function SignInPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ callbackUrl?: string }>;
+}) {
+  const redirectTo = safeRedirect((await searchParams).callbackUrl);
   const session = await auth();
   if (session?.user) {
-    redirect("/dashboard");
+    redirect(redirectTo);
   }
 
   async function signInWithGoogle() {
     "use server";
-    await signIn("google", { redirectTo: "/dashboard" });
+    await signIn("google", { redirectTo });
   }
 
   return (
