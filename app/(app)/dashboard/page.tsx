@@ -1,10 +1,58 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
+import { StatCard } from "@/components/dashboard/stat-card";
+import { ReminderList } from "@/components/reminders/reminder-list";
+import { ButtonLink } from "@/components/ui/button";
+import { Card, CardHeader } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/page-header";
+import { getDashboard } from "@/lib/data/dashboard";
+import { formatCents } from "@/lib/format";
 import { requireWorkspace } from "@/lib/session";
 
 export const metadata: Metadata = { title: "Panel" };
 
 export default async function DashboardPage() {
-  const { user } = await requireWorkspace();
-  return <PageHeader title={`¡Hola, ${user.name ?? "de nuevo"}!`} />;
+  await connection();
+  const { user, workspace } = await requireWorkspace();
+  const now = new Date();
+  const stats = await getDashboard(workspace.id, user.id, now);
+  const month = now.toLocaleString("es-US", { month: "long", timeZone: "UTC" });
+
+  return (
+    <>
+      <PageHeader
+        title={`¡Hola, ${user.name?.split(" ")[0] ?? "de nuevo"}!`}
+        description={`Así va ${workspace.name}.`}
+        actions={<ButtonLink href="/deals/new">Nuevo deal</ButtonLink>}
+      />
+      <div className="grid gap-4 sm:grid-cols-3">
+        <StatCard
+          label={`Ganado en ${month}`}
+          value={formatCents(stats.wonThisMonth.valueCents)}
+          detail={`${stats.wonThisMonth.count} ${stats.wonThisMonth.count === 1 ? "deal" : "deals"}`}
+          href="/deals"
+        />
+        <StatCard
+          label="Embudo abierto"
+          value={formatCents(stats.pipelineValueCents)}
+          detail={`${stats.openDeals} ${stats.openDeals === 1 ? "deal abierto" : "deals abiertos"}`}
+          href="/deals"
+        />
+        <StatCard
+          label="Seguimientos pendientes"
+          value={String(stats.followUpsDue)}
+          detail="Hoy y atrasados"
+          href="/reminders"
+        />
+      </div>
+      <Card>
+        <CardHeader title="Próximos seguimientos" action={<ButtonLink href="/reminders" variant="ghost">Ver todos</ButtonLink>} />
+        {stats.upcoming.length === 0 ? (
+          <p className="px-4 py-6 text-sm text-zinc-500">Nada programado. Agrega un seguimiento desde cualquier contacto o deal.</p>
+        ) : (
+          <ReminderList reminders={stats.upcoming} now={now} />
+        )}
+      </Card>
+    </>
+  );
 }
