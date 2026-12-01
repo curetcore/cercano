@@ -12,6 +12,15 @@ export const STAGE_LABELS: Record<DealStage, string> = {
   LOST: "Perdido",
 };
 
+/** Probabilidad de que cada etapa termine ganada. Se usa en el pronóstico ponderado. */
+export const STAGE_PROBABILITY: Record<DealStage, number> = {
+  LEAD: 0.1,
+  QUALIFIED: 0.3,
+  PROPOSAL: 0.6,
+  WON: 1,
+  LOST: 0,
+};
+
 export function isClosed(stage: DealStage): boolean {
   return stage === "WON" || stage === "LOST";
 }
@@ -21,6 +30,17 @@ type ValuedDeal = { stage: DealStage; valueCents: number };
 /** Valor total de los deals que siguen abiertos, en centavos. Los ganados y los perdidos no cuentan. */
 export function pipelineValue(deals: readonly ValuedDeal[]): number {
   return deals.reduce((sum, deal) => (isClosed(deal.stage) ? sum : sum + deal.valueCents), 0);
+}
+
+/**
+ * Lo que probablemente vale el embudo abierto: cada deal abierto cuenta según la
+ * probabilidad de cierre de su etapa. Redondeado a centavos enteros por deal.
+ */
+export function weightedForecast(deals: readonly ValuedDeal[]): number {
+  return deals.reduce(
+    (sum, deal) => (isClosed(deal.stage) ? sum : sum + Math.round(deal.valueCents * STAGE_PROBABILITY[deal.stage])),
+    0,
+  );
 }
 
 /** Agrupa los deals por etapa, con todas las etapas presentes (las columnas vacías también se muestran). */

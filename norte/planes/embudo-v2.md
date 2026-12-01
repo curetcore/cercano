@@ -5,8 +5,8 @@ Este plan hace que el embudo sea más rápido de actualizar y más honesto con e
 
 - [ ] Arrastrar un deal de una columna a otra en el tablero
 - [ ] El tablero se actualiza al instante mientras el cambio se guarda en segundo plano
-- [ ] Darle a cada etapa una probabilidad de cierre (Prospecto 10%, Calificado 30%, Propuesta 60%)
-- [ ] Mostrar un pronóstico ponderado en el panel: cada deal abierto cuenta según la probabilidad de su etapa
+- [x] Darle a cada etapa una probabilidad de cierre (Prospecto 10%, Calificado 30%, Propuesta 60%)
+- [x] Mostrar un pronóstico ponderado en el panel: cada deal abierto cuenta según la probabilidad de su etapa
 - [ ] Registrar cada cambio de etapa: desde dónde, hacia dónde, quién lo movió y cuándo
 - [ ] Mostrar el historial de etapas de un deal en su página
 - [ ] Mostrar cuánto tiempo pasan los deals en cada etapa en promedio

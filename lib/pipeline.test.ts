@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { groupByStage, pipelineValue, planStageMove, wonInMonth } from "./pipeline";
+import { groupByStage, pipelineValue, planStageMove, weightedForecast, wonInMonth } from "./pipeline";
 
 describe("pipelineValue", () => {
   it("suma solo los deals abiertos", () => {
@@ -14,6 +14,30 @@ describe("pipelineValue", () => {
 
   it("es cero con el embudo vacío", () => {
     expect(pipelineValue([])).toBe(0);
+  });
+});
+
+describe("weightedForecast", () => {
+  it("pondera cada deal abierto según su etapa", () => {
+    const deals = [
+      { stage: "LEAD" as const, valueCents: 1_000_00 }, // 10% → 100
+      { stage: "QUALIFIED" as const, valueCents: 1_000_00 }, // 30% → 300
+      { stage: "PROPOSAL" as const, valueCents: 1_000_00 }, // 60% → 600
+    ];
+    expect(weightedForecast(deals)).toBe(1_000_00);
+  });
+
+  it("deja fuera los deals ganados y perdidos; ya no son un pronóstico", () => {
+    const deals = [
+      { stage: "WON" as const, valueCents: 5_000_00 },
+      { stage: "LOST" as const, valueCents: 5_000_00 },
+      { stage: "PROPOSAL" as const, valueCents: 100_00 },
+    ];
+    expect(weightedForecast(deals)).toBe(60_00);
+  });
+
+  it("redondea a centavos enteros", () => {
+    expect(weightedForecast([{ stage: "LEAD", valueCents: 5 }])).toBe(1);
   });
 });
 
