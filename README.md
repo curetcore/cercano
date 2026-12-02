@@ -4,8 +4,9 @@ Un CRM ligero para equipos pequeños. Contactos y empresas, deals en un tablero 
 notas y llamadas en cada registro, recordatorios de seguimiento por correo, invitaciones al equipo y cobros
 con Stripe. Hecho para dejarlo listo en un minuto, no para configurarlo durante una semana.
 
-Para qué sirve Cercano, sus reglas y las decisiones que hay detrás viven en
-[`norte/fundamento.md`](norte/fundamento.md). Los planes en curso están en [`norte/planes/`](norte/planes).
+Para qué sirve Cercano y las reglas que todo cambio respeta viven en [`norte/fundamento.md`](norte/fundamento.md).
+Lo que se decidió y por qué está en [`DECISIONES.md`](DECISIONES.md), los planes en curso están en
+[`norte/planes/`](norte/planes), y cómo funciona cada parte está en [`docs/`](docs).
 
 ## Stack
 
@@ -25,7 +26,8 @@ components/   UI, agrupada por funcionalidad; components/ui guarda las primitiva
 lib/          todo lo que no es UI: acceso a datos, server actions, validación, cobros, reglas
 emails/       plantillas de React Email
 prisma/       esquema y migraciones
-norte/        qué es Cercano, sus reglas y sus planes
+docs/         cómo funciona cada parte: arquitectura, modelo de datos, embudo, recordatorios, cobros, equipo
+norte/        qué es Cercano, sus reglas, sus planes y lo que se encontró mal
 ```
 
 ## Correrlo en local
