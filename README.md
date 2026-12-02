@@ -32,7 +32,7 @@ norte/        qué es Cercano, sus reglas, sus planes y lo que se encontró mal
 
 ## Correrlo en local
 
-Necesitas Node 22+ y una base de datos PostgreSQL.
+Necesitas Node 24+ (trae npm 11, que fue el que escribió el lock) y una base de datos PostgreSQL.
 
 ```bash
 npm install                 # también genera el cliente de Prisma
