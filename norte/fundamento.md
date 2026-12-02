@@ -1,51 +1,66 @@
 # Cercano
 
-Cercano es un CRM ligero para equipos pequeños (de 2 a 10 personas) que le venden a otras empresas
-y a los que una hoja de cálculo ya les queda chica, pero no quieren configurar una gran herramienta de ventas.
-Guarda contactos, empresas y deals en un solo lugar, muestra el embudo como un tablero y
-te escribe cuando toca dar seguimiento. Los equipos pagan un precio mensual fijo por espacio de trabajo.
+## Qué es
 
-## Módulos
+Cercano es un CRM ligero. Guarda contactos, empresas y deals en un solo lugar, muestra el
+embudo como un tablero, registra cada nota y llamada en el registro al que pertenece y te escribe cuando
+toca dar seguimiento. Un equipo lo deja listo en un minuto en vez de configurarlo durante una semana.
 
-- **Contactos y empresas**: las personas con las que hablas y las empresas donde trabajan.
-- **Deals**: oportunidades con un valor, que pasan por cinco etapas (Prospecto, Calificado,
-  Propuesta, Ganado, Perdido), mostradas como un tablero.
-- **Actividades**: notas, llamadas, correos y reuniones registrados en un contacto o un deal.
-- **Recordatorios**: seguimientos con fecha de vencimiento; una tarea programada los envía por correo cuando vencen.
-- **Panel**: la pantalla de inicio. Deals ganados este mes, valor del embudo abierto, un pronóstico
-  ponderado y seguimientos pendientes.
-- **Equipo**: miembros de un espacio de trabajo e invitaciones por correo.
-- **Cobros**: planes, Stripe Checkout, el portal de clientes de Stripe y el webhook que mantiene
-  el plan al día.
-- **Sitio de marketing**: páginas públicas de inicio, precios y novedades.
+## Para quién es
+
+Equipos pequeños, de 2 a 10 personas, que le venden a otras empresas. Una hoja de cálculo de
+contactos ya les queda chica, pero no quieren una gran herramienta de ventas con campos que nadie llena. Pagan un solo precio
+mensual fijo por espacio de trabajo, no por puesto.
+
+## Cómo corre
+
+- **Una sola app de Next.js** (App Router, React 19, server actions). No hay un backend aparte ni
+  API pública: los formularios llaman al servidor directamente.
+- **PostgreSQL con Prisma.** Cada registro pertenece a un espacio de trabajo, y cada consulta se filtra
+  por el id del espacio de trabajo actual.
+- **Inicio de sesión con Google mediante Auth.js**, con las sesiones guardadas en la base de datos.
+- **Stripe** para los cobros: Checkout para suscribirse, el portal de clientes para cambiar la tarjeta o cancelar,
+  y un webhook (`app/api/stripe/webhook`) que mantiene al día el plan de cada espacio de trabajo.
+- **Resend** envía los correos de bienvenida, invitación y seguimiento, escritos con React Email.
+- **Una ruta de cron** (`app/api/cron/reminders`) envía por correo los seguimientos que vencen. Un programador externo
+  la llama cada 15 minutos.
+
+Los módulos, y de qué se encarga cada uno:
+
+| Módulo | De qué se encarga | Dónde vive |
+|---|---|---|
+| Contactos y empresas | Las personas con las que hablas y las empresas donde trabajan | `app/(app)/contacts`, `app/(app)/companies`, `lib/data/contacts.ts` |
+| Deals | Oportunidades con un valor, que pasan por cinco etapas en un tablero | `app/(app)/deals`, `lib/pipeline.ts` |
+| Actividades | Notas, llamadas, correos y reuniones en un contacto o un deal | `components/activities`, `lib/data/activities.ts` |
+| Recordatorios | Seguimientos con fecha de vencimiento, y la tarea que los envía por correo | `app/(app)/reminders`, `lib/reminders.ts`, `app/api/cron/reminders` |
+| Panel | Deals ganados este mes, embudo abierto, pronóstico ponderado, seguimientos pendientes | `app/(app)/dashboard`, `lib/data/dashboard.ts` |
+| Equipo | Miembros de un espacio de trabajo e invitaciones por correo | `app/(app)/settings/team`, `lib/actions/team.ts` |
+| Cobros | Planes, sus límites, Checkout, el portal y el webhook | `lib/plans.ts`, `lib/billing.ts`, `app/api/stripe` |
+| Sitio de marketing | Inicio público, precios y novedades | `app/(marketing)` |
 
 ## Las reglas
 
-- `lib` no importa de `components` ni de `app`. ESLint lo hace cumplir (`eslint.config.mjs`).
-- Cada sección bajo `app/(app)` (dashboard, contacts, companies, deals, reminders, settings)
-  tiene su propio `loading.tsx` y su propio `error.tsx`.
-- `process.env` se lee solo en `lib/env.ts`, que lo valida con Zod. La única excepción es
-  `prisma.config.ts`, que la CLI de Prisma carga por su cuenta.
-- Toda server action que recibe datos de un formulario los valida con un esquema Zod antes de tocar la
-  base de datos. Los esquemas viven en `lib/validations`, salvo la elección de plan de un solo campo en
-  `lib/actions/billing.ts`.
-- El código de `lib/data` y `lib/actions` llega a los registros a través del id del espacio de trabajo actual.
-  Las excepciones son crear un espacio de trabajo y aceptar una invitación, que pasan antes de que
-  pertenezcas a uno.
+- `lib` no importa de `components`
+- `lib` no importa de `app`
+- `emails` no importa de `app`
+- `process.env` se lee solo en `lib/env.ts`, que lo valida con Zod. La única excepción es `prisma.config.ts`, que la CLI de Prisma carga por su cuenta
+- Cada sección bajo `app/(app)` tiene su propio `loading.tsx` y su propio `error.tsx`
+- Toda server action que recibe datos de un formulario los valida con un esquema Zod de `lib/validations` antes de tocar la base de datos
+- El código de `lib/data` y `lib/actions` llega a los registros a través del id del espacio de trabajo actual. Las únicas excepciones son crear un espacio de trabajo y aceptar una invitación
+- El dinero se guarda en centavos, como enteros
 
-Donde el código todavía no cumple esto del todo: los ids de registros que se pasan a acciones como "borrar" o
-"marcar como hecho" no pasan por Zod. Solo se usan dentro de una consulta que también está
-filtrada por espacio de trabajo, así que un id malo no encuentra nada, pero no se valida de entrada.
+## Lo que no se toca
 
-## Decisiones
+- **Las cinco etapas del embudo** (Prospecto, Calificado, Propuesta, Ganado, Perdido). Las etapas a la medida se planean,
+  no se improvisan: ver `norte/planes/embudo-v2.md`.
+- **El inicio de sesión es solo con Google.** Sin contraseñas ni formulario de registro.
+- **Un solo precio fijo por espacio de trabajo.** Sin cobro por puesto.
+- **El plan de un espacio de trabajo solo cambia mediante el webhook de Stripe**, nunca desde la propia app.
 
-- **Un espacio de trabajo por equipo, precio fijo.** Los equipos pequeños no quieren sacar cuentas por puesto; cada plan tiene
-  en cambio un límite de puestos y de contactos.
-- **Solo inicio de sesión con Google.** No hay contraseñas que guardar ni restablecer, y todo equipo pequeño ya tiene
-  cuentas de Google.
-- **Server actions en vez de una API REST.** Todavía no hay API pública, así que los formularios llaman al servidor
-  directamente. Aparte de la ruta propia de Auth.js, el webhook de Stripe y el cron de recordatorios son los
-  únicos route handlers.
-- **Etapas fijas en el embudo.** Cinco etapas cubren cómo venden los equipos pequeños. Las etapas a la medida pueden esperar
-  hasta que alguien las pida.
-- **El dinero se guarda en centavos, como enteros.** Sin redondeos de punto flotante en los valores de los deals.
+## Los documentos que mandan
+
+- `DECISIONES.md`: lo que se decidió y por qué, una fila por decisión.
+- `norte/planes/`: los planes en curso, con sus tareas.
+- `norte/planes/hallazgos.md`: lo que se encontró mal en el proyecto, una tarea por cosa.
+- `docs/`: cómo funciona cada parte, para quien se una al equipo.
+- `README.md`: cómo correrlo en local.
