@@ -16,7 +16,7 @@ const navigation = [
   { name: "Panel", href: "/dashboard", icon: HomeIcon },
   { name: "Contactos", href: "/contacts", icon: UsersIcon },
   { name: "Empresas", href: "/companies", icon: BuildingOffice2Icon },
-  { name: "Deals", href: "/deals", icon: FunnelIcon },
+  { name: "Negocios", href: "/deals", icon: FunnelIcon },
   { name: "Recordatorios", href: "/reminders", icon: BellAlertIcon },
   { name: "Ajustes", href: "/settings", icon: Cog6ToothIcon },
 ];

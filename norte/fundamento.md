@@ -2,7 +2,7 @@
 
 ## Qué es
 
-Cercano es un CRM ligero. Guarda contactos, empresas y deals en un solo lugar, muestra el
+Cercano es un CRM ligero. Guarda contactos, empresas y negocios en un solo lugar, muestra el
 embudo como un tablero, registra cada nota y llamada en el registro al que pertenece y te escribe cuando
 toca dar seguimiento. Un equipo lo deja listo en un minuto en vez de configurarlo durante una semana.
 
@@ -30,10 +30,10 @@ Los módulos, y de qué se encarga cada uno:
 | Módulo | De qué se encarga | Dónde vive |
 |---|---|---|
 | Contactos y empresas | Las personas con las que hablas y las empresas donde trabajan | `app/(app)/contacts`, `app/(app)/companies`, `lib/data/contacts.ts` |
-| Deals | Oportunidades con un valor, que pasan por cinco etapas en un tablero | `app/(app)/deals`, `lib/pipeline.ts` |
-| Actividades | Notas, llamadas, correos y reuniones en un contacto o un deal | `components/activities`, `lib/data/activities.ts` |
+| Negocios | Oportunidades con un valor, que pasan por cinco etapas en un tablero | `app/(app)/deals`, `lib/pipeline.ts` |
+| Actividades | Notas, llamadas, correos y reuniones en un contacto o un negocio | `components/activities`, `lib/data/activities.ts` |
 | Recordatorios | Seguimientos con fecha de vencimiento, y la tarea que los envía por correo | `app/(app)/reminders`, `lib/reminders.ts`, `app/api/cron/reminders` |
-| Panel | Deals ganados este mes, embudo abierto, pronóstico ponderado, seguimientos pendientes | `app/(app)/dashboard`, `lib/data/dashboard.ts` |
+| Panel | Negocios ganados este mes, embudo abierto, pronóstico ponderado, seguimientos pendientes | `app/(app)/dashboard`, `lib/data/dashboard.ts` |
 | Equipo | Miembros de un espacio de trabajo e invitaciones por correo | `app/(app)/settings/team`, `lib/actions/team.ts` |
 | Cobros | Planes, sus límites, Checkout, el portal y el webhook | `lib/plans.ts`, `lib/billing.ts`, `app/api/stripe` |
 | Sitio de marketing | Inicio público, precios y novedades | `app/(marketing)` |

@@ -1,6 +1,6 @@
 # Cercano
 
-Un CRM ligero para equipos pequeños. Contactos y empresas, deals en un tablero de embudo,
+Un CRM ligero para equipos pequeños. Contactos y empresas, negocios en un tablero de embudo,
 notas y llamadas en cada registro, recordatorios de seguimiento por correo, invitaciones al equipo y cobros
 con Stripe. Hecho para dejarlo listo en un minuto, no para configurarlo durante una semana.
 

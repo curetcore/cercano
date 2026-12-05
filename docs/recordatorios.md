@@ -1,6 +1,6 @@
 # Recordatorios
 
-Un seguimiento es un recordatorio con fecha de vencimiento, en un contacto, en un deal o suelto. Las reglas
+Un seguimiento es un recordatorio con fecha de vencimiento, en un contacto, en un negocio o suelto. Las reglas
 de programación están en `lib/reminders.ts`, con sus pruebas en `lib/reminders.test.ts`.
 
 ## Cuándo vencen

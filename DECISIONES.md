@@ -35,7 +35,7 @@ de trabajo les cambie el nombre o agregue las suyas está planeado en `norte/pla
 
 ## 5. El dinero se guarda en centavos, como enteros
 
-Sin redondeos de punto flotante en los valores de los deals ni en el pronóstico. El formato en dólares se aplica solo
+Sin redondeos de punto flotante en los valores de los negocios ni en el pronóstico. El formato en dólares se aplica solo
 en pantalla (`lib/format.ts`).
 
 ## 6. Los seguimientos salen de una ruta de cron, no de una cola

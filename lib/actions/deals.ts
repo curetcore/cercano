@@ -66,7 +66,7 @@ export async function updateDeal(id: string, _prev: FormState, formData: FormDat
       companyId: parsed.data.companyId ?? null,
     },
   });
-  if (count === 0) return { error: "Este deal ya no existe." };
+  if (count === 0) return { error: "Este negocio ya no existe." };
 
   revalidatePath("/deals");
   redirect(`/deals/${id}`);

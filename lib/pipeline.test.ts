@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { groupByStage, pipelineValue, planStageMove, weightedForecast, wonInMonth } from "./pipeline";
 
 describe("pipelineValue", () => {
-  it("suma solo los deals abiertos", () => {
+  it("suma solo los negocios abiertos", () => {
     const deals = [
       { stage: "LEAD" as const, valueCents: 100_00 },
       { stage: "PROPOSAL" as const, valueCents: 250_00 },
@@ -18,7 +18,7 @@ describe("pipelineValue", () => {
 });
 
 describe("weightedForecast", () => {
-  it("pondera cada deal abierto según su etapa", () => {
+  it("pondera cada negocio abierto según su etapa", () => {
     const deals = [
       { stage: "LEAD" as const, valueCents: 1_000_00 }, // 10% → 100
       { stage: "QUALIFIED" as const, valueCents: 1_000_00 }, // 30% → 300
@@ -27,7 +27,7 @@ describe("weightedForecast", () => {
     expect(weightedForecast(deals)).toBe(1_000_00);
   });
 
-  it("deja fuera los deals ganados y perdidos; ya no son un pronóstico", () => {
+  it("deja fuera los negocios ganados y perdidos; ya no son un pronóstico", () => {
     const deals = [
       { stage: "WON" as const, valueCents: 5_000_00 },
       { stage: "LOST" as const, valueCents: 5_000_00 },
@@ -57,18 +57,18 @@ describe("planStageMove", () => {
     expect(planStageMove({ stage: "LEAD", closedAt: null }, "LEAD", now)).toBeNull();
   });
 
-  it("marca closedAt cuando un deal se gana", () => {
+  it("marca closedAt cuando un negocio se gana", () => {
     expect(planStageMove({ stage: "PROPOSAL", closedAt: null }, "WON", now)).toEqual({
       stage: "WON",
       closedAt: now,
     });
   });
 
-  it("marca closedAt cuando un deal se pierde", () => {
+  it("marca closedAt cuando un negocio se pierde", () => {
     expect(planStageMove({ stage: "LEAD", closedAt: null }, "LOST", now)?.closedAt).toEqual(now);
   });
 
-  it("borra closedAt cuando un deal cerrado se reabre", () => {
+  it("borra closedAt cuando un negocio cerrado se reabre", () => {
     const closed = new Date("2026-10-01T00:00:00Z");
     expect(planStageMove({ stage: "LOST", closedAt: closed }, "QUALIFIED", now)).toEqual({
       stage: "QUALIFIED",
@@ -80,7 +80,7 @@ describe("planStageMove", () => {
 describe("wonInMonth", () => {
   const now = new Date("2026-11-20T15:00:00Z");
 
-  it("cuenta los deals ganados en el mes actual", () => {
+  it("cuenta los negocios ganados en el mes actual", () => {
     const deals = [
       { stage: "WON" as const, valueCents: 500_00, closedAt: new Date("2026-11-02T10:00:00Z") },
       { stage: "WON" as const, valueCents: 300_00, closedAt: new Date("2026-11-30T23:59:00Z") },

@@ -12,8 +12,8 @@ export const CHANGELOG: ChangelogEntry[] = [
     title: "Cercano abre sus puertas",
     changes: [
       "Contactos y empresas, con búsqueda",
-      "Deals en un tablero de embudo: Prospecto, Calificado, Propuesta, Ganado y Perdido",
-      "Notas, llamadas, correos y reuniones registrados en cualquier contacto o deal",
+      "Negocios en un tablero de embudo: Prospecto, Calificado, Propuesta, Ganado y Perdido",
+      "Notas, llamadas, correos y reuniones registrados en cualquier contacto o negocio",
       "Recordatorios de seguimiento, enviados por correo la mañana en que vencen",
       "Invita a tu equipo por correo",
       "Planes Starter y Equipo, pagados con Stripe",

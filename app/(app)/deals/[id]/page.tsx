@@ -16,7 +16,7 @@ import { getDeal, getStageHistory } from "@/lib/data/deals";
 import { contactName, formatCents, formatDate } from "@/lib/format";
 import { requireWorkspace } from "@/lib/session";
 
-export const metadata: Metadata = { title: "Deal" };
+export const metadata: Metadata = { title: "Negocio" };
 
 export default async function DealPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

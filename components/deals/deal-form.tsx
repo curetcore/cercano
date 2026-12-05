@@ -13,7 +13,7 @@ type DealFormProps = {
   cancelHref: string;
   contacts: { id: string; firstName: string; lastName: string | null }[];
   companies: { id: string; name: string }[];
-  /** La etapa se elige solo al crear; los deals existentes se mueven desde su página. */
+  /** La etapa se elige solo al crear; los negocios existentes se mueven desde su página. */
   showStage?: boolean;
   defaults?: {
     title: string;
@@ -31,7 +31,7 @@ export function DealForm({ action, cancelHref, contacts, companies, showStage, d
   return (
     <form action={formAction} className="flex max-w-xl flex-col gap-5">
       {state.error ? <p className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">{state.error}</p> : null}
-      <Field label="Nombre del deal" htmlFor="title" error={errors.title}>
+      <Field label="Nombre del negocio" htmlFor="title" error={errors.title}>
         <Input id="title" name="title" defaultValue={defaults?.title} placeholder="Plan anual para Acme" required />
       </Field>
       <div className="grid gap-5 sm:grid-cols-2">

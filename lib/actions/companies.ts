@@ -45,7 +45,7 @@ export async function updateCompany(
 
 export async function deleteCompany(id: string): Promise<void> {
   const { workspace } = await requireWorkspace();
-  // Los contactos y los deals se quedan; la clave foránea les quita la empresa.
+  // Los contactos y los negocios se quedan; la clave foránea les quita la empresa.
   await db.company.deleteMany({ where: { id, workspaceId: workspace.id } });
   revalidatePath("/companies");
   redirect("/companies");

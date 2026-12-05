@@ -9,12 +9,12 @@ const features = [
   },
   {
     name: "Un embudo que se entiende de un vistazo",
-    description: "Los deals pasan de Prospecto a Ganado en un tablero sencillo, con el valor abierto de cada etapa arriba.",
+    description: "Los negocios pasan de Prospecto a Ganado en un tablero sencillo, con el valor abierto de cada etapa arriba.",
     icon: FunnelIcon,
   },
   {
     name: "Seguimientos que no se escapan",
-    description: "Pon un recordatorio en cualquier contacto o deal. Cercano te escribe la mañana en que vence.",
+    description: "Pon un recordatorio en cualquier contacto o negocio. Cercano te escribe la mañana en que vence.",
     icon: BellAlertIcon,
   },
 ];
@@ -27,7 +27,7 @@ export default function HomePage() {
           El CRM para equipos demasiado pequeños para un CRM
         </h1>
         <p className="max-w-xl text-lg/8 text-pretty text-zinc-600">
-          Cercano guarda tus contactos, deals y seguimientos en un solo lugar, sin configuraciones. Entra con
+          Cercano guarda tus contactos, negocios y seguimientos en un solo lugar, sin configuraciones. Entra con
           Google y en un minuto estás trabajando.
         </p>
         <div className="flex gap-3">

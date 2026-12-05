@@ -14,7 +14,7 @@ export default function TeamInviteEmail({ inviterName, workspaceName, acceptUrl 
         Únete a {workspaceName} en Cercano
       </Heading>
       <Text style={{ fontSize: "14px", lineHeight: "22px" }}>
-        {inviterName} te invitó a compartir contactos, deals y seguimientos con el equipo. Entra con tu
+        {inviterName} te invitó a compartir contactos, negocios y seguimientos con el equipo. Entra con tu
         cuenta de Google para aceptar.
       </Text>
       <Button href={acceptUrl} style={buttonStyle}>

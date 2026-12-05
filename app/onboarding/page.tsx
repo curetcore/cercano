@@ -19,7 +19,7 @@ export default async function OnboardingPage() {
         <div className="flex flex-col gap-1">
           <h1 className="text-xl font-semibold tracking-tight">Crea tu espacio de trabajo</h1>
           <p className="text-sm text-zinc-600">
-            Un espacio de trabajo guarda los contactos, las empresas y los deals de tu equipo.
+            Un espacio de trabajo guarda los contactos, las empresas y los negocios de tu equipo.
           </p>
         </div>
         <WorkspaceForm />

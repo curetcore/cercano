@@ -2,7 +2,7 @@ import { z } from "zod";
 import { STAGES } from "@/lib/pipeline";
 
 export const dealSchema = z.object({
-  title: z.string({ error: "Ponle un nombre al deal" }).min(1).max(120),
+  title: z.string({ error: "Ponle un nombre al negocio" }).min(1).max(120),
   // Se escribe en dólares, se guarda en centavos.
   value: z.coerce
     .number({ error: "Escribe un monto" })

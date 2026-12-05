@@ -7,7 +7,7 @@ export const activitySchema = z.object({
   body: z.string({ error: "Escribe algo primero" }).min(1).max(5000),
 });
 
-/** A qué va unida una actividad: un contacto o un deal, nunca ambos. */
+/** A qué va unida una actividad: un contacto o un negocio, nunca ambos. */
 export const activityTargetSchema = z.union([
   z.object({ contactId: z.string().min(1) }),
   z.object({ dealId: z.string().min(1) }),

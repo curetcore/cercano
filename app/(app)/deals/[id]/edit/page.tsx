@@ -8,7 +8,7 @@ import { contactOptions } from "@/lib/data/contacts";
 import { getDeal } from "@/lib/data/deals";
 import { requireWorkspace } from "@/lib/session";
 
-export const metadata: Metadata = { title: "Editar deal" };
+export const metadata: Metadata = { title: "Editar negocio" };
 
 export default async function EditDealPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -22,7 +22,7 @@ export default async function EditDealPage({ params }: { params: Promise<{ id: s
 
   return (
     <>
-      <PageHeader title="Editar deal" />
+      <PageHeader title="Editar negocio" />
       <DealForm
         action={updateDeal.bind(null, deal.id)}
         cancelHref={`/deals/${deal.id}`}

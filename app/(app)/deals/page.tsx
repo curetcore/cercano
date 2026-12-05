@@ -9,7 +9,7 @@ import { formatCents } from "@/lib/format";
 import { pipelineValue } from "@/lib/pipeline";
 import { requireWorkspace } from "@/lib/session";
 
-export const metadata: Metadata = { title: "Deals" };
+export const metadata: Metadata = { title: "Negocios" };
 
 export default async function DealsPage() {
   const { workspace } = await requireWorkspace();
@@ -18,19 +18,19 @@ export default async function DealsPage() {
   return (
     <>
       <PageHeader
-        title="Deals"
+        title="Negocios"
         description={`${formatCents(pipelineValue(deals))} abiertos en el embudo`}
         actions={
           <ButtonLink href="/deals/new">
             <PlusIcon className="size-4" aria-hidden="true" />
-            Nuevo deal
+            Nuevo negocio
           </ButtonLink>
         }
       />
       {deals.length === 0 ? (
         <EmptyState
           title="Tu embudo está vacío"
-          description="Crea un deal por cada oportunidad en la que estás trabajando y muévelo por las etapas a medida que avanza."
+          description="Crea un negocio por cada oportunidad en la que estás trabajando y muévelo por las etapas a medida que avanza."
           action={<ButtonLink href="/deals/new">Nuevo deal</ButtonLink>}
         />
       ) : (

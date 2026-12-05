@@ -34,6 +34,6 @@ flowchart LR
 
 ## Cada registro pertenece a un espacio de trabajo
 
-Empresas, contactos, deals, actividades, recordatorios e invitaciones llevan un `workspaceId`, y toda
+Empresas, contactos, negocios, actividades, recordatorios e invitaciones llevan un `workspaceId`, y toda
 consulta filtra por él. Eso es lo que impide que un equipo vea los datos de otro, así que una consulta
 nueva que lo olvide es un bug aunque parezca funcionar.

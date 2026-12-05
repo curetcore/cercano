@@ -28,7 +28,7 @@ export async function createReminder(_prev: FormState, formData: FormData): Prom
     return { error: "Ese contacto ya no existe." };
   }
   if (dealId && (await db.deal.count({ where: { id: dealId, workspaceId: workspace.id } })) === 0) {
-    return { error: "Ese deal ya no existe." };
+    return { error: "Ese negocio ya no existe." };
   }
 
   await db.reminder.create({

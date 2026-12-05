@@ -38,7 +38,7 @@ export default async function CompaniesPage({
         ) : (
           <EmptyState
             title="Todavía no hay empresas"
-            description="Agrega una empresa para agrupar a las personas que trabajan ahí y los deals que tienes con ellas."
+            description="Agrega una empresa para agrupar a las personas que trabajan ahí y los negocios que tienes con ellas."
             action={<ButtonLink href="/companies/new">Nueva empresa</ButtonLink>}
           />
         )
@@ -53,7 +53,7 @@ export default async function CompaniesPage({
                 <span className="font-medium text-zinc-900">{company.name}</span>
                 <span className="text-sm text-zinc-500">{company.domain ?? company.industry ?? "—"}</span>
                 <span className="text-xs text-zinc-500">
-                  {company._count.contacts} contactos · {company._count.deals} deals
+                  {company._count.contacts} contactos · {company._count.deals} negocios
                 </span>
               </Link>
             </li>

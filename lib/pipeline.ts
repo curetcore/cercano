@@ -27,14 +27,14 @@ export function isClosed(stage: DealStage): boolean {
 
 type ValuedDeal = { stage: DealStage; valueCents: number };
 
-/** Valor total de los deals que siguen abiertos, en centavos. Los ganados y los perdidos no cuentan. */
+/** Valor total de los negocios que siguen abiertos, en centavos. Los ganados y los perdidos no cuentan. */
 export function pipelineValue(deals: readonly ValuedDeal[]): number {
   return deals.reduce((sum, deal) => (isClosed(deal.stage) ? sum : sum + deal.valueCents), 0);
 }
 
 /**
- * Lo que probablemente vale el embudo abierto: cada deal abierto cuenta según la
- * probabilidad de cierre de su etapa. Redondeado a centavos enteros por deal.
+ * Lo que probablemente vale el embudo abierto: cada negocio abierto cuenta según la
+ * probabilidad de cierre de su etapa. Redondeado a centavos enteros por negocio.
  */
 export function weightedForecast(deals: readonly ValuedDeal[]): number {
   return deals.reduce(
@@ -43,7 +43,7 @@ export function weightedForecast(deals: readonly ValuedDeal[]): number {
   );
 }
 
-/** Agrupa los deals por etapa, con todas las etapas presentes (las columnas vacías también se muestran). */
+/** Agrupa los negocios por etapa, con todas las etapas presentes (las columnas vacías también se muestran). */
 export function groupByStage<T extends { stage: DealStage }>(deals: readonly T[]): Record<DealStage, T[]> {
   const groups: Record<DealStage, T[]> = { LEAD: [], QUALIFIED: [], PROPOSAL: [], WON: [], LOST: [] };
   for (const deal of deals) {
@@ -55,7 +55,7 @@ export function groupByStage<T extends { stage: DealStage }>(deals: readonly T[]
 export type StageMove = { stage: DealStage; closedAt: Date | null };
 
 /**
- * Calcula qué cambia cuando un deal pasa a otra etapa. Cerrar un deal marca
+ * Calcula qué cambia cuando un negocio pasa a otra etapa. Cerrar un negocio marca
  * `closedAt`; reabrirlo borra la marca. Devuelve null cuando no cambia nada.
  */
 export function planStageMove(
@@ -67,7 +67,7 @@ export function planStageMove(
   return { stage: to, closedAt: isClosed(to) ? now : null };
 }
 
-/** Deals ganados en el mes calendario (UTC) que contiene `now`. */
+/** Negocios ganados en el mes calendario (UTC) que contiene `now`. */
 export function wonInMonth(
   deals: readonly (ValuedDeal & { closedAt: Date | null })[],
   now: Date,

@@ -29,19 +29,19 @@ export default async function DashboardPage() {
         <StatCard
           label={`Ganado en ${month}`}
           value={formatCents(stats.wonThisMonth.valueCents)}
-          detail={`${stats.wonThisMonth.count} ${stats.wonThisMonth.count === 1 ? "deal" : "deals"}`}
+          detail={`${stats.wonThisMonth.count} ${stats.wonThisMonth.count === 1 ? "negocio" : "negocios"}`}
           href="/deals"
         />
         <StatCard
           label="Embudo abierto"
           value={formatCents(stats.pipelineValueCents)}
-          detail={`${stats.openDeals} ${stats.openDeals === 1 ? "deal abierto" : "deals abiertos"}`}
+          detail={`${stats.openDeals} ${stats.openDeals === 1 ? "negocio abierto" : "negocios abiertos"}`}
           href="/deals"
         />
         <StatCard
           label="Pronóstico ponderado"
           value={formatCents(stats.forecastCents)}
-          detail="Deals abiertos × probabilidad de cierre"
+          detail="Negocios abiertos × probabilidad de cierre"
           href="/deals"
         />
         <StatCard

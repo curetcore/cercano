@@ -10,7 +10,7 @@ type StageSelectProps = {
   action: (formData: FormData) => Promise<void>;
 };
 
-/** Mueve un deal en cuanto se elige una etapa nueva. */
+/** Mueve un negocio en cuanto se elige una etapa nueva. */
 export function StageSelect({ stage, action }: StageSelectProps) {
   const [isPending, startTransition] = useTransition();
 

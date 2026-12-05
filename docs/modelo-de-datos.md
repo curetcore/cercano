@@ -26,7 +26,7 @@ erDiagram
 | `Company`, `Contact` | Las empresas y las personas que trabajan en ellas |
 | `Deal` | Una oportunidad: un título, un valor en centavos, una etapa y, una vez ganada o perdida, `closedAt` |
 | `DealStageChange` | Una fila por cada cambio de etapa: desde dónde, hacia dónde, quién y cuándo |
-| `Activity` | Una nota, llamada, correo o reunión en un contacto o un deal |
+| `Activity` | Una nota, llamada, correo o reunión en un contacto o un negocio |
 | `Reminder` | Un seguimiento: para quién es, cuándo vence, y cuándo se envió y se completó |
 
 `User`, `Account`, `Session` y `VerificationToken` son las tablas que Auth.js necesita para el inicio de sesión con Google.

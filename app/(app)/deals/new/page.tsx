@@ -6,7 +6,7 @@ import { companyOptions } from "@/lib/data/companies";
 import { contactOptions } from "@/lib/data/contacts";
 import { requireWorkspace } from "@/lib/session";
 
-export const metadata: Metadata = { title: "Nuevo deal" };
+export const metadata: Metadata = { title: "Nuevo negocio" };
 
 export default async function NewDealPage() {
   const { workspace } = await requireWorkspace();
@@ -17,7 +17,7 @@ export default async function NewDealPage() {
 
   return (
     <>
-      <PageHeader title="Nuevo deal" />
+      <PageHeader title="Nuevo negocio" />
       <DealForm action={createDeal} cancelHref="/deals" contacts={contacts} companies={companies} showStage />
     </>
   );

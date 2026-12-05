@@ -26,10 +26,10 @@ Este plan conecta Cercano con todo eso, para que nadie tenga que copiar las cosa
 
 ## O3. Alertas en Slack
 
-**Por qué.** Un deal ganado del que nadie se entera es una celebración perdida, y un seguimiento en la bandeja de entrada es fácil de ignorar.
+**Por qué.** Un negocio ganado del que nadie se entera es una celebración perdida, y un seguimiento en la bandeja de entrada es fácil de ignorar.
 
-**Listo cuando.** El canal del equipo se entera de cada deal ganado, y cada persona recibe también sus seguimientos en Slack.
+**Listo cuando.** El canal del equipo se entera de cada negocio ganado, y cada persona recibe también sus seguimientos en Slack.
 
 - [ ] Conectar un espacio de trabajo de Slack y elegir un canal
-- [ ] Publicar en el canal cuando se gana un deal
+- [ ] Publicar en el canal cuando se gana un negocio
 - [ ] Enviarle a cada persona sus seguimientos pendientes como mensaje de Slack, además de por correo
