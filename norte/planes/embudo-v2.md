@@ -20,7 +20,7 @@ Este plan hace que el embudo sea más rápido de actualizar y más honesto con e
 
 **Listo cuando.** Un negocio se arrastra a otra columna y el tablero lo muestra ahí al instante, mientras el cambio se guarda.
 
-- [ ] Arrastrar un negocio de una columna a otra en el tablero
+- [x] Arrastrar un negocio de una columna a otra en el tablero
 - [ ] El tablero se actualiza al instante mientras el cambio se guarda en segundo plano
 
 ## O3. Un embudo a la medida de cada equipo

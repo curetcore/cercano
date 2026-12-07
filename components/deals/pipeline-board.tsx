@@ -1,7 +1,13 @@
+"use client";
+
 import Link from "next/link";
+import { useState, useTransition, type DragEvent } from "react";
 import type { DealStage } from "@/lib/generated/prisma/enums";
+import { moveDealStage } from "@/lib/actions/deals";
 import { contactName, formatCents, formatDate } from "@/lib/format";
 import { STAGE_LABELS, STAGE_PROBABILITY, STAGES, groupByStage, isClosed } from "@/lib/pipeline";
+
+const DEAL_MIME = "application/x-cercano-deal";
 
 type BoardDeal = {
   id: string;
@@ -13,16 +19,50 @@ type BoardDeal = {
   contact: { firstName: string; lastName: string | null } | null;
 };
 
+/** Tablero del embudo. Arrastrar una tarjeta a otra columna mueve el negocio a esa etapa. */
 export function PipelineBoard({ deals }: { deals: BoardDeal[] }) {
   const columns = groupByStage(deals);
+  const [dropTarget, setDropTarget] = useState<DealStage | null>(null);
+  const [isPending, startTransition] = useTransition();
+
+  function handleDrop(event: DragEvent<HTMLElement>, stage: DealStage) {
+    event.preventDefault();
+    setDropTarget(null);
+    const dealId = event.dataTransfer.getData(DEAL_MIME);
+    const deal = deals.find((candidate) => candidate.id === dealId);
+    if (!deal || deal.stage === stage) return;
+
+    const formData = new FormData();
+    formData.set("stage", stage);
+    startTransition(() => moveDealStage(deal.id, formData));
+  }
 
   return (
-    <div className="grid auto-cols-[minmax(16rem,1fr)] grid-flow-col gap-4 overflow-x-auto pb-2">
+    <div
+      aria-busy={isPending}
+      className="grid auto-cols-[minmax(16rem,1fr)] grid-flow-col gap-4 overflow-x-auto pb-2"
+    >
       {STAGES.map((stage) => {
         const stageDeals = columns[stage];
         const total = stageDeals.reduce((sum, deal) => sum + deal.valueCents, 0);
         return (
-          <section key={stage} aria-labelledby={`stage-${stage}`} className="flex flex-col gap-3 rounded-lg bg-zinc-100 p-3">
+          <section
+            key={stage}
+            aria-labelledby={`stage-${stage}`}
+            onDragOver={(event) => {
+              if (!event.dataTransfer.types.includes(DEAL_MIME)) return;
+              event.preventDefault();
+              event.dataTransfer.dropEffect = "move";
+              if (dropTarget !== stage) setDropTarget(stage);
+            }}
+            onDragLeave={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDropTarget(null);
+            }}
+            onDrop={(event) => handleDrop(event, stage)}
+            className={`flex flex-col gap-3 rounded-lg p-3 ${
+              dropTarget === stage ? "bg-zinc-200 ring-2 ring-zinc-400" : "bg-zinc-100"
+            }`}
+          >
             <header className="flex items-baseline justify-between gap-2 px-1">
               <h2 id={`stage-${stage}`} className="text-sm font-semibold text-zinc-900">
                 {STAGE_LABELS[stage]} <span className="font-normal text-zinc-500">{stageDeals.length}</span>
@@ -39,6 +79,12 @@ export function PipelineBoard({ deals }: { deals: BoardDeal[] }) {
                 <li key={deal.id}>
                   <Link
                     href={`/deals/${deal.id}`}
+                    draggable
+                    onDragStart={(event) => {
+                      event.dataTransfer.setData(DEAL_MIME, deal.id);
+                      event.dataTransfer.effectAllowed = "move";
+                    }}
+                    onDragEnd={() => setDropTarget(null)}
                     className="flex flex-col gap-1 rounded-md bg-white p-3 shadow-xs ring-1 ring-zinc-200 hover:ring-zinc-300"
                   >
                     <span className="text-sm font-medium text-zinc-900">{deal.title}</span>
