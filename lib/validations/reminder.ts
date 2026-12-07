@@ -12,5 +12,3 @@ export const reminderSchema = z
     path: ["dueOn"],
     message: "Elige una fecha",
   });
-
-export type ReminderInput = z.infer<typeof reminderSchema>;

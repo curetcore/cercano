@@ -1,7 +1,7 @@
 import { Button, Heading, Link, Text } from "@react-email/components";
 import { EmailLayout, buttonStyle } from "./email-layout";
 
-export type FollowUpItem = {
+type FollowUpItem = {
   title: string;
   /** De qué trata el recordatorio, p. ej. el nombre de un contacto o el título de un negocio. */
   context: string | null;
