@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { groupByStage, pipelineValue, planStageMove, weightedForecast, wonInMonth } from "./pipeline";
+import { groupByStage, pipelineValue, planStageMove, weightedForecast, withDealMoved, wonInMonth } from "./pipeline";
 
 describe("pipelineValue", () => {
   it("suma solo los negocios abiertos", () => {
@@ -47,6 +47,29 @@ describe("groupByStage", () => {
     expect(Object.keys(groups)).toEqual(["LEAD", "QUALIFIED", "PROPOSAL", "WON", "LOST"]);
     expect(groups.QUALIFIED).toHaveLength(1);
     expect(groups.LEAD).toEqual([]);
+  });
+});
+
+describe("withDealMoved", () => {
+  const deals = [
+    { id: "a", stage: "LEAD" as const, title: "Uno" },
+    { id: "b", stage: "QUALIFIED" as const, title: "Dos" },
+  ];
+
+  it("mueve solo el negocio indicado y conserva el resto de sus datos", () => {
+    expect(withDealMoved(deals, "a", "PROPOSAL")).toEqual([
+      { id: "a", stage: "PROPOSAL", title: "Uno" },
+      { id: "b", stage: "QUALIFIED", title: "Dos" },
+    ]);
+  });
+
+  it("no toca la lista original", () => {
+    withDealMoved(deals, "a", "WON");
+    expect(deals[0]?.stage).toBe("LEAD");
+  });
+
+  it("deja la lista igual si el negocio no está", () => {
+    expect(withDealMoved(deals, "zzz", "WON")).toEqual(deals);
   });
 });
 

@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useTransition, type DragEvent } from "react";
+import { useOptimistic, useState, useTransition, type DragEvent } from "react";
 import type { DealStage } from "@/lib/generated/prisma/enums";
 import { moveDealStage } from "@/lib/actions/deals";
 import { contactName, formatCents, formatDate } from "@/lib/format";
-import { STAGE_LABELS, STAGE_PROBABILITY, STAGES, groupByStage, isClosed } from "@/lib/pipeline";
+import { STAGE_LABELS, STAGE_PROBABILITY, STAGES, groupByStage, isClosed, withDealMoved } from "@/lib/pipeline";
 
 const DEAL_MIME = "application/x-cercano-deal";
 
@@ -19,9 +19,18 @@ type BoardDeal = {
   contact: { firstName: string; lastName: string | null } | null;
 };
 
-/** Tablero del embudo. Arrastrar una tarjeta a otra columna mueve el negocio a esa etapa. */
+/**
+ * Tablero del embudo. Arrastrar una tarjeta a otra columna mueve el negocio a esa etapa:
+ * la tarjeta cambia de columna al instante y el cambio se guarda en segundo plano. Al
+ * terminar, el tablero vuelve a lo que diga el servidor (si no se guardó, la tarjeta regresa).
+ */
 export function PipelineBoard({ deals }: { deals: BoardDeal[] }) {
-  const columns = groupByStage(deals);
+  const [optimisticDeals, showMove] = useOptimistic(
+    deals,
+    (current: BoardDeal[], move: { dealId: string; stage: DealStage }) =>
+      withDealMoved(current, move.dealId, move.stage),
+  );
+  const columns = groupByStage(optimisticDeals);
   const [dropTarget, setDropTarget] = useState<DealStage | null>(null);
   const [isPending, startTransition] = useTransition();
 
@@ -29,12 +38,15 @@ export function PipelineBoard({ deals }: { deals: BoardDeal[] }) {
     event.preventDefault();
     setDropTarget(null);
     const dealId = event.dataTransfer.getData(DEAL_MIME);
-    const deal = deals.find((candidate) => candidate.id === dealId);
+    const deal = optimisticDeals.find((candidate) => candidate.id === dealId);
     if (!deal || deal.stage === stage) return;
 
     const formData = new FormData();
     formData.set("stage", stage);
-    startTransition(() => moveDealStage(deal.id, formData));
+    startTransition(async () => {
+      showMove({ dealId: deal.id, stage });
+      await moveDealStage(deal.id, formData);
+    });
   }
 
   return (

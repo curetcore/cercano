@@ -50,7 +50,19 @@ export function groupByStage<T extends { stage: DealStage }>(deals: readonly T[]
   return groups;
 }
 
-export type StageMove = { stage: DealStage; closedAt: Date | null };
+/**
+ * Devuelve la lista con un negocio ya en su nueva etapa, sin tocar la original. El tablero
+ * la usa para mostrar el cambio al instante mientras el servidor lo guarda.
+ */
+export function withDealMoved<T extends { id: string; stage: DealStage }>(
+  deals: readonly T[],
+  dealId: string,
+  to: DealStage,
+): T[] {
+  return deals.map((deal) => (deal.id === dealId ? { ...deal, stage: to } : deal));
+}
+
+export type StageMove ={ stage: DealStage; closedAt: Date | null };
 
 /**
  * Calcula qué cambia cuando un negocio pasa a otra etapa. Cerrar un negocio marca
