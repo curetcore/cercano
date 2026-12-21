@@ -6,7 +6,8 @@ import { ButtonLink } from "@/components/ui/button";
 import { Card, CardHeader } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/page-header";
 import { getDashboard } from "@/lib/data/dashboard";
-import { formatCents } from "@/lib/format";
+import { formatCents, formatDuration } from "@/lib/format";
+import { OPEN_STAGES, STAGE_LABELS } from "@/lib/pipeline";
 import { requireWorkspace } from "@/lib/session";
 
 export const metadata: Metadata = { title: "Panel" };
@@ -51,6 +52,27 @@ export default async function DashboardPage() {
           href="/reminders"
         />
       </div>
+      <Card>
+        <CardHeader title="Tiempo promedio en cada etapa" />
+        <dl className="grid gap-4 px-4 py-4 sm:grid-cols-3">
+          {OPEN_STAGES.map((stage) => {
+            const duration = stats.timeInStage[stage];
+            return (
+              <div key={stage}>
+                <dt className="text-sm text-zinc-500">{STAGE_LABELS[stage]}</dt>
+                <dd className="mt-1 text-lg font-semibold text-zinc-900">
+                  {duration ? formatDuration(duration.averageMs) : "Sin datos aún"}
+                </dd>
+                {duration && (
+                  <dd className="text-xs text-zinc-500">
+                    {duration.count} {duration.count === 1 ? "negocio pasó" : "negocios pasaron"} por aquí
+                  </dd>
+                )}
+              </div>
+            );
+          })}
+        </dl>
+      </Card>
       <Card>
         <CardHeader title="Próximos seguimientos" action={<ButtonLink href="/reminders" variant="ghost">Ver todos</ButtonLink>} />
         {stats.upcoming.length === 0 ? (

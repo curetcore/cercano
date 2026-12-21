@@ -1,5 +1,63 @@
 import { describe, expect, it } from "vitest";
-import { groupByStage, pipelineValue, planStageMove, weightedForecast, withDealMoved, wonInMonth } from "./pipeline";
+import {
+  averageTimeInStage,
+  groupByStage,
+  OPEN_STAGES,
+  pipelineValue,
+  planStageMove,
+  weightedForecast,
+  withDealMoved,
+  wonInMonth,
+} from "./pipeline";
+
+const DAY = 24 * 60 * 60 * 1000;
+
+describe("averageTimeInStage", () => {
+  const at = (day: number) => new Date(Date.UTC(2026, 11, day));
+
+  it("promedia las estancias terminadas de cada etapa", () => {
+    const result = averageTimeInStage([
+      { dealId: "a", toStage: "LEAD", createdAt: at(1) },
+      { dealId: "a", toStage: "QUALIFIED", createdAt: at(3) },
+      { dealId: "b", toStage: "LEAD", createdAt: at(1) },
+      { dealId: "b", toStage: "QUALIFIED", createdAt: at(5) },
+    ]);
+    expect(result.LEAD).toEqual({ averageMs: 3 * DAY, count: 2 });
+  });
+
+  it("no cuenta la etapa en la que un negocio sigue hoy", () => {
+    const result = averageTimeInStage([
+      { dealId: "a", toStage: "LEAD", createdAt: at(1) },
+      { dealId: "a", toStage: "QUALIFIED", createdAt: at(2) },
+    ]);
+    expect(result.LEAD).toEqual({ averageMs: DAY, count: 1 });
+    expect(result.QUALIFIED).toBeNull();
+  });
+
+  it("ordena los cambios por fecha aunque lleguen desordenados", () => {
+    const result = averageTimeInStage([
+      { dealId: "a", toStage: "PROPOSAL", createdAt: at(10) },
+      { dealId: "a", toStage: "QUALIFIED", createdAt: at(4) },
+      { dealId: "a", toStage: "WON", createdAt: at(12) },
+    ]);
+    expect(result.QUALIFIED).toEqual({ averageMs: 6 * DAY, count: 1 });
+    expect(result.PROPOSAL).toEqual({ averageMs: 2 * DAY, count: 1 });
+  });
+
+  it("no mide las etapas cerradas, aunque el negocio se reabra", () => {
+    const result = averageTimeInStage([
+      { dealId: "a", toStage: "LOST", createdAt: at(1) },
+      { dealId: "a", toStage: "LEAD", createdAt: at(9) },
+    ]);
+    expect(result.LOST).toBeNull();
+    expect(result.WON).toBeNull();
+  });
+
+  it("devuelve todas las etapas en null sin cambios", () => {
+    const result = averageTimeInStage([]);
+    expect(OPEN_STAGES.map((stage) => result[stage])).toEqual([null, null, null]);
+  });
+});
 
 describe("pipelineValue", () => {
   it("suma solo los negocios abiertos", () => {

@@ -29,5 +29,5 @@ Este plan hace que el embudo sea más rápido de actualizar y más honesto con e
 
 **Listo cuando.** Un espacio de trabajo ve cuánto tiempo pasan los negocios en cada etapa y puede cambiar el nombre de las etapas o agregar las suyas.
 
-- [ ] Mostrar cuánto tiempo pasan los negocios en cada etapa en promedio
+- [x] Mostrar cuánto tiempo pasan los negocios en cada etapa en promedio
 - [ ] Dejar que un espacio de trabajo cambie el nombre de las etapas o agregue las suyas

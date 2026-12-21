@@ -77,6 +77,51 @@ export function planStageMove(
   return { stage: to, closedAt: isClosed(to) ? now : null };
 }
 
+/** Las etapas en las que un negocio sigue abierto, en el orden del embudo. */
+export const OPEN_STAGES = STAGES.filter((stage) => !isClosed(stage));
+
+type StageChangeRecord = { dealId: string; toStage: DealStage; createdAt: Date };
+
+export type StageDuration = { averageMs: number; count: number };
+
+/**
+ * Cuánto tiempo pasan en promedio los negocios en cada etapa abierta. Solo cuentan las
+ * estancias terminadas: desde que el negocio entró a la etapa hasta su siguiente cambio.
+ * La etapa en la que un negocio sigue hoy no cuenta todavía, porque aún no se sabe cuánto
+ * durará. Las etapas sin estancias terminadas devuelven null.
+ */
+export function averageTimeInStage(
+  changes: readonly StageChangeRecord[],
+): Record<DealStage, StageDuration | null> {
+  const byDeal = new Map<string, StageChangeRecord[]>();
+  for (const change of changes) {
+    const list = byDeal.get(change.dealId) ?? [];
+    list.push(change);
+    byDeal.set(change.dealId, list);
+  }
+
+  const totals = new Map<DealStage, { totalMs: number; count: number }>();
+  for (const list of byDeal.values()) {
+    const ordered = [...list].sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
+    for (const [i, current] of ordered.entries()) {
+      const next = ordered[i + 1];
+      if (!next) break;
+      const stage = current.toStage;
+      if (isClosed(stage)) continue;
+      const total = totals.get(stage) ?? { totalMs: 0, count: 0 };
+      total.totalMs += next.createdAt.getTime() - current.createdAt.getTime();
+      total.count += 1;
+      totals.set(stage, total);
+    }
+  }
+
+  const result: Record<DealStage, StageDuration | null> = { LEAD: null, QUALIFIED: null, PROPOSAL: null, WON: null, LOST: null };
+  for (const [stage, { totalMs, count }] of totals) {
+    result[stage] = { averageMs: Math.round(totalMs / count), count };
+  }
+  return result;
+}
+
 /** Negocios ganados en el mes calendario (UTC) que contiene `now`. */
 export function wonInMonth(
   deals: readonly (ValuedDeal & { closedAt: Date | null })[],

@@ -1,13 +1,13 @@
 import "server-only";
 import { db } from "@/lib/db";
-import { pipelineValue, weightedForecast, wonInMonth } from "@/lib/pipeline";
+import { averageTimeInStage, pipelineValue, weightedForecast, wonInMonth } from "@/lib/pipeline";
 
 function endOfUtcDay(now: Date): Date {
   return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1));
 }
 
 export async function getDashboard(workspaceId: string, userId: string, now: Date) {
-  const [deals, followUpsDue, upcoming] = await Promise.all([
+  const [deals, followUpsDue, upcoming, stageChanges] = await Promise.all([
     db.deal.findMany({
       where: { workspaceId },
       select: { stage: true, valueCents: true, closedAt: true },
@@ -24,6 +24,10 @@ export async function getDashboard(workspaceId: string, userId: string, now: Dat
       orderBy: { dueAt: "asc" },
       take: 5,
     }),
+    db.dealStageChange.findMany({
+      where: { deal: { workspaceId } },
+      select: { dealId: true, toStage: true, createdAt: true },
+    }),
   ]);
 
   return {
@@ -33,5 +37,6 @@ export async function getDashboard(workspaceId: string, userId: string, now: Dat
     openDeals: deals.filter((deal) => deal.closedAt === null).length,
     followUpsDue,
     upcoming,
+    timeInStage: averageTimeInStage(stageChanges),
   };
 }
