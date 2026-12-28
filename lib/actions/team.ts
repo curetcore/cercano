@@ -50,17 +50,26 @@ export async function inviteMember(_prev: FormState, formData: FormData): Promis
     }),
   ]);
 
-  await sendEmail({
-    to: email,
-    subject: `${user.name ?? user.email} te invitó a ${workspace.name} en Cercano`,
-    react: TeamInviteEmail({
-      inviterName: user.name ?? user.email,
-      workspaceName: workspace.name,
-      acceptUrl: appUrl(`/invite/${token}`),
-    }),
-  });
-
   revalidatePath("/settings/team");
+
+  try {
+    await sendEmail({
+      to: email,
+      subject: `${user.name ?? user.email} te invitó a ${workspace.name} en Cercano`,
+      react: TeamInviteEmail({
+        inviterName: user.name ?? user.email,
+        workspaceName: workspace.name,
+        acceptUrl: appUrl(`/invite/${token}`),
+      }),
+    });
+  } catch (error) {
+    // La invitación ya quedó guardada; volver a invitar reemplaza el enlace y reintenta el correo.
+    console.error("[team] no se pudo enviar la invitación a", email, error);
+    return {
+      error: `La invitación quedó guardada, pero no pudimos enviar el correo a ${email}. Inténtalo de nuevo en unos minutos.`,
+    };
+  }
+
   return { ok: true };
 }
 
